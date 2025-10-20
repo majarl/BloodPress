@@ -14,42 +14,37 @@ struct ContentView: View {
         
     var body: some View {
         NavigationStack {
-            
-            List(mPoints) { mPoint in
-                HStack {
-                    Text(mPoint.systolic, format: .number)
+                        
+            List {
+                ForEach(mPoints, id: \.self) { mPoint in
+                    BloodPressureView(mp: mPoint)
+                        .swipeActions(edge: .leading) {
+                            Button(role: .destructive) {
+                                context.delete(mPoint)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
                 }
             }
-            
-//            VStack {
-//                TextField("Systolic", text: $systolic)
-//                    .textFieldStyle(.roundedBorder)
-//                    .padding()
-//                TextField("Diastolic", text: $diastolic)
-//                    .textFieldStyle(.roundedBorder)
-//                    .padding()
-//                TextField("Pulse", text: $pulse)
-//                    .textFieldStyle(.roundedBorder)
-//                    .padding()
-//
-//                Button("New maesurement") {
-//                    addNewMeasurement()
-//                }
-//                .padding()
-//                .background(Color.blue)
-//                .foregroundColor(.white)
-//                .cornerRadius(10)
-//            }
-            
+
+                        
             NavigationLink(destination: InputBloodPressure()) {
-                VStack {
-                    Image(systemName: "heart.fill")
-                        .foregroundStyle(.red)
-                        .font(.system(size: 50))
-                        .padding(5)
-                    Text("Input blood pressure").fontWeight(.medium)
+                HStack {
+                    // Export ...
+                    
+                    VStack {
+                        Image(systemName: "heart.fill")
+                            .foregroundStyle(.red)
+                            .font(.system(size: 50))
+                            .padding(5)
+                        Text("Input blood pressure").fontWeight(.medium)
+                    }
+                    
+                    // Delete all ...
                 }
             }
+            
         }
     }
     
