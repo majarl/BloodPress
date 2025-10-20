@@ -2,8 +2,6 @@ import SwiftUI
 import SwiftData
 
 struct InputBloodPressure: View {
-    @StateObject private var store = gStore
-    
     @Environment(\.dismiss) private var dismiss
     
     @Environment(\.modelContext) private var context
@@ -68,7 +66,6 @@ struct InputBloodPressure: View {
             Button("Save") {
                 let mp = self.createMeasurementPoint()
                 if mp.success {
-                    self.store.add(mp.value!)
                     context.insert(mp.value!)
                     do {
                         try self.context.save()
@@ -80,7 +77,6 @@ struct InputBloodPressure: View {
                     NSLog("Error init MeasurementPoint: %s", mp.msg)
                 }
                 
-                fetchMPoints()
                 dismiss()
             }
         }
