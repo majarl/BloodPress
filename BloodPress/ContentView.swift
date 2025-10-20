@@ -1,11 +1,10 @@
 import SwiftUI
-
-var gStore: AllMeasurementPointStore = AllMeasurementPointStore()
+import SwiftData
 
 struct ContentView: View {
     @StateObject private var store = gStore
     @State private var isActive = false
-    
+        
     var body: some View {
         NavigationStack {
             Table(gStore.measurementPoints) {
@@ -27,12 +26,9 @@ struct ContentView: View {
                     Text("Input blood pressure").fontWeight(.medium)
                 }
             }
-        }.onChange(of: isActive) {
-            print("store: ")
-            print(store)
-            print("---")
         }
     }
+    
 }
 
 

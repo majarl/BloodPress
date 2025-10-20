@@ -1,16 +1,13 @@
-//
-//  InputBloodPressure.swift
-//  BloodPress
-//
-//  Created by Martin Agersted Jarl on 14/10/2025.
-//
-
 import SwiftUI
+import SwiftData
 
 struct InputBloodPressure: View {
     @StateObject private var store = gStore
     
     @Environment(\.dismiss) private var dismiss
+    
+    @Environment(\.modelContext) private var context
+    
     
     @State private var systolic: String = ""
     @State private var diastolic: String = ""
@@ -69,14 +66,21 @@ struct InputBloodPressure: View {
     private func toolbarItems() -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
             Button("Save") {
-                print("Will save...")
-                let mp: ResultOf<MeasurementPoint> = createMeasurementPoint()
+                let mp = self.createMeasurementPoint()
                 if mp.success {
                     self.store.add(mp.value!)
+                    context.insert(mp.value!)
+                    do {
+                        try self.context.save()
+                    } catch {
+                        print("Failed to save")
+                    }
+                    
                 } else {
                     NSLog("Error init MeasurementPoint: %s", mp.msg)
                 }
                 
+                fetchMPoints()
                 dismiss()
             }
         }
@@ -85,13 +89,24 @@ struct InputBloodPressure: View {
         }
     }
     
-    private func createMeasurementPoint() -> ResultOf<MeasurementPoint> {
+    private func fetchMPoints() {
+        let req = FetchDescriptor<MPoint>()
+        do {
+            let result = try context.fetch(req)
+            print("Fetched:", result)
+        } catch {
+            print("Could not fetch!")
+        }
+    }
+
+    
+    private func createMeasurementPoint() -> ResultOf<MPoint> {
         guard let sys = Int(systolic),
               let dia = Int(diastolic),
               let pul = Int(pulse)
         else { return .failure(msg: "Could not parse some of the input.") }
         
-        return .success(MeasurementPoint(
+        return .success(MPoint(
             systolic: sys,
             diastolic: dia,
             pulse: pul,
