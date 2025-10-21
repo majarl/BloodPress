@@ -6,12 +6,26 @@ struct InputBloodPressure: View {
     
     @Environment(\.modelContext) private var context
     
+    private let newMeasurement: Bool
     
     @State private var systolic: String = ""
     @State private var diastolic: String = ""
     @State private var pulse: String = ""
     @State private var measurementTime: Date = Date()
     @State private var note: String = ""
+    
+    init() {
+        self.newMeasurement = true
+    }
+    
+    init(mPoint: MPoint) {
+        self.newMeasurement = false
+        _systolic = State(initialValue: String(mPoint.systolic))
+        _diastolic = State(initialValue: String(mPoint.diastolic))
+        _pulse = State(initialValue: String(mPoint.pulse))
+        _measurementTime = State(initialValue: mPoint.date)
+        _note = State(initialValue: mPoint.note)
+    }
     
     var body: some View {
         VStack {
@@ -63,25 +77,30 @@ struct InputBloodPressure: View {
     @ToolbarContentBuilder
     private func toolbarItems() -> some ToolbarContent {
         ToolbarItem(placement: .navigationBarTrailing) {
-            Button("Save") {
-                let mp = self.createMeasurementPoint()
-                if mp.success {
-                    context.insert(mp.value!)
-                    do {
-                        try self.context.save()
-                    } catch {
-                        print("Failed to save")
+            if newMeasurement {
+                Button("Save") {
+                    let mp = self.createMeasurementPoint()
+                    if mp.success {
+                        context.insert(mp.value!)
+                        do {
+                            try self.context.save()
+                        } catch {
+                            print("Failed to save")
+                        }
+                    } else {
+                        NSLog("Error init MeasurementPoint: %s", mp.msg)
                     }
-                    
-                } else {
-                    NSLog("Error init MeasurementPoint: %s", mp.msg)
+                    dismiss()
                 }
-                
-                dismiss()
             }
         }
+        
         ToolbarItem(placement: .principal) {
-            Text("Input blood pressure").font(.headline)
+            if newMeasurement {
+                Text("Input blood pressure").font(.headline)
+            } else {
+                Text("Details").font(.headline)
+            }
         }
     }
     

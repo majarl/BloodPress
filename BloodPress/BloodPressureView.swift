@@ -50,9 +50,10 @@ struct BloodPressureView: View {
 }
 
 #Preview {
-    BloodPressureView(mp: MPoint(systolic: 123,
-                                 diastolic: 87,
-                                 pulse: 58,
-                                 date: Date(),
-                                 note: ""))
+    BloodPressureView(mp: MPoint(
+        systolic: 123,
+        diastolic: 87,
+        pulse: 58,
+        date: Date(),
+        note: ""))
 }

@@ -10,24 +10,23 @@ struct ContentView: View {
     @State private var systolic = ""
     @State private var diastolic = ""
     @State private var pulse = ""
-    
-        
+            
     var body: some View {
         NavigationStack {
                         
             List {
                 ForEach(mPoints, id: \.self) { mPoint in
-                    BloodPressureView(mp: mPoint)
-                        .swipeActions(edge: .leading) {
-                            Button(role: .destructive) {
-                                context.delete(mPoint)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                        }
+                    NavigationLink {
+                        InputBloodPressure(mPoint: mPoint)
+                    } label: {
+                        rowView(mPoint)
+                    }
                 }
             }
-
+            .navigationTitle("Measurements")
+            .navigationDestination(for: MPoint.self) { mp in
+                BloodPressureView(mp: mp)
+            }
                         
             NavigationLink(destination: InputBloodPressure()) {
                 HStack {
@@ -46,6 +45,17 @@ struct ContentView: View {
             }
             
         }
+    }
+    
+    fileprivate func rowView(_ mPoint: MPoint) -> some View {
+        return BloodPressureView(mp: mPoint)
+            .swipeActions(edge: .leading) {
+                Button(role: .destructive) {
+                    context.delete(mPoint)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
     }
     
     private func addNewMeasurement() {

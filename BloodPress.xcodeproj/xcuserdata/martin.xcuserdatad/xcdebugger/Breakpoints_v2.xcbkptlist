@@ -14,10 +14,40 @@
             filePath = "BloodPress/InputBloodPressureView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "89"
-            endingLineNumber = "89"
+            startingLineNumber = "108"
+            endingLineNumber = "108"
             landmarkName = "fetchMPoints()"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "1EE26456-21B3-46A1-850B-98B6645F6CF4 - c0dd779e48350619"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "BloodPress.InputBloodPressure.fetchMPoints() -&gt; ()"
+                  moduleName = "BloodPress.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/martin/Kode/Swift/BloodPress/BloodPress/InputBloodPressureView.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "109"
+                  endingLineNumber = "109">
+               </Location>
+               <Location
+                  uuid = "1EE26456-21B3-46A1-850B-98B6645F6CF4 - c0dd779e483506fa"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "BloodPress.InputBloodPressure.fetchMPoints() -&gt; ()"
+                  moduleName = "BloodPress.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/martin/Kode/Swift/BloodPress/BloodPress/InputBloodPressureView.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "108"
+                  endingLineNumber = "108">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>
