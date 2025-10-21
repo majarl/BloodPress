@@ -10,6 +10,8 @@ struct ContentView: View {
     @State private var systolic = ""
     @State private var diastolic = ""
     @State private var pulse = ""
+    
+    @State private var displayingSettings = false
             
     var body: some View {
         NavigationStack {
@@ -24,18 +26,28 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Measurements")
+            .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: MPoint.self) { mp in
                 BloodPressureView(mp: mp)
             }
-                        
-            NavigationLink(destination: InputBloodPressure()) {
-                HStack {
-                    // Export ...
-                    
+            .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        displayingSettings.toggle()
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                }
+            }.sheet(isPresented: $displayingSettings) {
+                SettingsView()
+            }
+
+            HStack {
+                NavigationLink(destination: InputBloodPressure()) {
                     VStack {
                         Image(systemName: "heart.fill")
                             .foregroundStyle(.red)
-                            .font(.system(size: 50))
+                            .font(.system(size: 30))
                             .padding(5)
                         Text("Input blood pressure").fontWeight(.medium)
                     }
@@ -49,7 +61,7 @@ struct ContentView: View {
     
     fileprivate func rowView(_ mPoint: MPoint) -> some View {
         return BloodPressureView(mp: mPoint)
-            .swipeActions(edge: .leading) {
+            .swipeActions(edge: .trailing) {
                 Button(role: .destructive) {
                     context.delete(mPoint)
                 } label: {
