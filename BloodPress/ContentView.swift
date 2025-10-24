@@ -51,8 +51,6 @@ struct ContentView: View {
                             .padding(5)
                         Text("Input blood pressure").fontWeight(.medium)
                     }
-                    
-                    // Delete all ...
                 }
             }
             
