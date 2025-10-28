@@ -4,7 +4,11 @@ import SwiftData
 
 struct SettingsView: View {
     
+    @State private var showingShare = false
     @State private var sureToDelete = false
+    
+    let filename = "measurements.csv"
+    @State private var toExport: [Any] = []
     
     @Environment(\.dismiss) private var dismiss
     
@@ -22,6 +26,8 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }
                 }
             }
+        }.sheet(isPresented: $showingShare) {
+            ShareView(items: toExport)
         }
     }
     
@@ -44,7 +50,21 @@ struct SettingsView: View {
     private func exportDataContent() -> some View {
         return VStack {
             Button {
-                print("Will export")
+                let descriptor = FetchDescriptor<MPoint>()
+                do {
+                    let all = try context.fetch(descriptor)
+                    let csv = ExportData.convertToCSV(mPoints: all)
+                    print(csv)
+                    
+                    let tmpFile = FileManager.default.temporaryDirectory
+                    let fileUrl = tmpFile.appendingPathComponent(filename)
+                    try csv.write(to: fileUrl, atomically: true, encoding: .utf8)
+                    
+                    showingShare = true
+                    toExport.append(csv)
+                } catch {
+                    print("Error exporting: \(error)")
+                }
             } label: {
                 Label("Export", systemImage: "square.and.arrow.up")
             }
@@ -69,3 +89,4 @@ struct SettingsView: View {
 #Preview {
     SettingsView()
 }
+
